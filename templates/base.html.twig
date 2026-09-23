@@ -19,10 +19,13 @@
     </head>
     <body>
         <nav>
-    <a href="{{ path('app_home') }}">Accueil</a> |
-    <a href="{{ path('app_about') }}">À propos</a> |
-    <a href="{{ path('app_random') }}">Citation aléatoire</a>
-</nav>
-        {% block body %}{% endblock %}
+        {% block menu %}
+    {% include 'partials/menu.html.twig' %}
+        {% endblock %}
+        </nav>
+        {% block main %}{% endblock %}
+    <footer>
+        {% block footer %}{% endblock %}
+    </footer>
     </body>
 </html>

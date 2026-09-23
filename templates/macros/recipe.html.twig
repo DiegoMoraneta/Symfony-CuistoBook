@@ -1,0 +1,15 @@
+{% macro card(recipe) %}
+    <article class="recipe-card">
+        <h3>{{ recipe.nom|capitalize }}</h3>
+
+        {% if recipe.populaire %}
+            <span class="badge badge-popular">Populaire</span>
+        {% endif %}
+
+        <p class="recipe-description">{{ recipe.description }}</p>
+
+        <small class="recipe-duration">{{ recipe.duree|duree }}</small>
+
+        <small class="char-count">{{ recipe.description|length }} caractères</small>
+    </article>
+{% endmacro %}

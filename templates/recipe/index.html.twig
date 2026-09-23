@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Recettes{% endblock %}
+
+{% block main %}
+        {% import 'macros/recipe.html.twig' as nomAlias %}
+
+    <h1>Nos recettes</h1>
+    <p>{{ recipes|length }} recette(s) au total.</p>
+
+    {% set premiereRecipe = recipes|first %}
+    {% if premiereRecipe %}
+        <p>À découvrir en premier : {{ premiereRecipe.nom|capitalize }}</p>
+    {% endif %}
+
+    {% for recipe in recipes %}
+        {{ nomAlias.card(recipe) }}
+    {% endfor %}
+{% endblock %}
+
+
