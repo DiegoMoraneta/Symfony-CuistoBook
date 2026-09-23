@@ -5,6 +5,9 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Recipe;
+use App\Form\RecipeType;
+use Symfony\Component\HttpFoundation\Request;
 
 final class RecipeController extends AbstractController
 {
@@ -76,4 +79,27 @@ final class RecipeController extends AbstractController
             'recipes' => $recipes,
         ]);
     }
+
+    #[Route('/recipes/new', name: 'app_recipe_new')]
+    public function new(Request $request): Response
+{
+    $recipe = new Recipe();
+    $form = $this->createForm(RecipeType::class, $recipe);
+
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        dump($recipe);
+
+        return $this->render('recipe/new.html.twig', [
+            'form' => $form,
+            'success' => true,
+        ]);
+    }
+
+    return $this->render('recipe/new.html.twig', [
+        'form' => $form,
+        'success' => false,
+    ]);
+}
 }
