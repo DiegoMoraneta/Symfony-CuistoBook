@@ -36,6 +36,10 @@ class Recipe
     #[ORM\Column]
     private bool $populaire = false;
 
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    private ?string $difficulte = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -93,6 +97,18 @@ class Recipe
     public function setPopulaire(bool $populaire): static
     {
         $this->populaire = $populaire;
+        return $this;
+    }
+
+    public function getDifficulte(): ?string
+    {
+        return $this->difficulte;
+    }
+
+    public function setDifficulte(string $difficulte): static
+    {
+        $this->difficulte = $difficulte;
+
         return $this;
     }
 }

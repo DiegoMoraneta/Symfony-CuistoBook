@@ -44,6 +44,16 @@ class RecipeType extends AbstractType
                 'attr' => ['class' => $inputClass],
                 'label_attr' => ['class' => 'block font-medium mb-1'],
             ])
+            ->add('difficulte', ChoiceType::class, [
+                'label' => 'Difficulté',
+                'choices' => [
+                    'Facile' => 'Facile',
+                    'Moyen' => 'Moyen',
+                    'Difficile' => 'Difficile',
+                ],
+                'attr' => ['class' => $inputClass],
+                'label_attr' => ['class' => 'block font-medium mb-1'],
+            ])
             ->add('populaire', CheckboxType::class, [
                 'label' => 'Recette populaire',
                 'required' => false,
