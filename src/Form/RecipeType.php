@@ -2,7 +2,9 @@
 
 namespace App\Form;
 
+use App\Entity\Category;
 use App\Entity\Recipe;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -34,13 +36,10 @@ class RecipeType extends AbstractType
                 'attr' => ['class' => $inputClass],
                 'label_attr' => ['class' => 'block font-medium mb-1'],
             ])
-            ->add('categorie', ChoiceType::class, [
+            ->add('category', EntityType::class, [
+                'class' => Category::class,
+                'choice_label' => 'nom',
                 'label' => 'Catégorie',
-                'choices' => [
-                    'Entrée' => 'Entrée',
-                    'Plat' => 'Plat',
-                    'Dessert' => 'Dessert',
-                ],
                 'attr' => ['class' => $inputClass],
                 'label_attr' => ['class' => 'block font-medium mb-1'],
             ])

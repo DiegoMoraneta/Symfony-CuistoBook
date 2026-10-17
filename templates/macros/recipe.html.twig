@@ -1,6 +1,7 @@
 {% macro card(recipe) %}
     <article class="recipe-card">
         <h3>{{ recipe.nom|capitalize }}</h3>
+        <small>{{ recipe.category.nom }}</small>
 
         {% if recipe.populaire %}
             <span class="badge badge-popular">Populaire</span>
@@ -9,7 +10,17 @@
         <p class="recipe-description">{{ recipe.description }}</p>
 
         <small class="recipe-duration">{{ recipe.duree|duree }}</small>
-
         <small class="char-count">{{ recipe.description|length }} caractères</small>
+
+        <div>
+            <a href="{{ path('app_recipe_edit', { id: recipe.id }) }}">Modifier</a>
+
+            <form method="post"
+                  action="{{ path('app_recipe_delete', { id: recipe.id }) }}"
+                  onsubmit="return confirm('Supprimer cette recette ?');"
+                  style="display:inline">
+                <button type="submit">Supprimer</button>
+            </form>
+        </div>
     </article>
 {% endmacro %}

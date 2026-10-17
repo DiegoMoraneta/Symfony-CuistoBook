@@ -29,16 +29,17 @@ class Recipe
     #[Assert\Positive(message: 'La durée doit être un nombre positif.')]
     private ?int $duree = null;
 
-    #[ORM\Column(length: 50)]
-    #[Assert\NotBlank(message: 'La catégorie est obligatoire.')]
-    private ?string $categorie = null;
-
     #[ORM\Column]
     private bool $populaire = false;
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank]
     private ?string $difficulte = null;
+
+    #[ORM\ManyToOne(inversedBy: 'recipes')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'La catégorie est obligatoire.')]
+    private ?Category $category = null;
 
     public function getId(): ?int
     {
@@ -78,17 +79,6 @@ class Recipe
         return $this;
     }
 
-    public function getCategorie(): ?string
-    {
-        return $this->categorie;
-    }
-
-    public function setCategorie(string $categorie): static
-    {
-        $this->categorie = $categorie;
-        return $this;
-    }
-
     public function isPopulaire(): bool
     {
         return $this->populaire;
@@ -108,7 +98,17 @@ class Recipe
     public function setDifficulte(string $difficulte): static
     {
         $this->difficulte = $difficulte;
+        return $this;
+    }
 
+    public function getCategory(): ?Category
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Category $category): static
+    {
+        $this->category = $category;
         return $this;
     }
 }

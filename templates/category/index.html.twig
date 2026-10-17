@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block main %}
+    {% import 'macros/recipe.html.twig' as recipeMacros %}
+
+    <h1>Nos catégories</h1>
+
+    {% for category in categories %}
+        <section>
+            <h2>{{ category.nom }} ({{ category.recipes|length }})</h2>
+
+            {% for recipe in category.recipes %}
+                {{ recipeMacros.card(recipe) }}
+            {% else %}
+                <p>Aucune recette dans cette catégorie.</p>
+            {% endfor %}
+        </section>
+    {% endfor %}
+{% endblock %}
