@@ -25,6 +25,7 @@ final class RecipeController extends AbstractController
     #[Route('/recipes/new', name: 'app_recipe_new')]
     public function new(Request $request, ManagerRegistry $doctrine): Response
     {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $recipe = new Recipe();
         $form = $this->createForm(RecipeType::class, $recipe);
 
@@ -50,6 +51,7 @@ final class RecipeController extends AbstractController
     #[Route('/recipes/{id}/edit', name: 'app_recipe_edit')]
     public function edit(Request $request, ManagerRegistry $doctrine, Recipe $recipe): Response
     {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $form = $this->createForm(RecipeType::class, $recipe);
         $form->handleRequest($request);
 
@@ -68,6 +70,7 @@ final class RecipeController extends AbstractController
     #[Route('/recipes/{id}/delete', name: 'app_recipe_delete', methods: ['POST'])]
     public function delete(ManagerRegistry $doctrine, Recipe $recipe): Response
     {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $entityManager = $doctrine->getManager();
         $entityManager->remove($recipe); // signale l'objet comme à supprimer
         $entityManager->flush();         // le DELETE part ici

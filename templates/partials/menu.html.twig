@@ -4,3 +4,10 @@
 <a href="{{ path('app_recipe_index') }}">Recettes</a>
 <a href="{{ path('app_recipe_new') }}">Ajouter une recette</a>
 <a href="{{ path('app_category_index') }}">Catégories</a>
+
+{% if is_granted('IS_AUTHENTICATED_FULLY') %}
+    <span>{{ app.user.email }}</span>
+    <a href="{{ path('logout') }}">Se déconnecter</a>
+{% else %}
+    <a href="{{ path('login') }}">Se connecter</a>
+{% endif %}
