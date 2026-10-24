@@ -25,7 +25,7 @@ final class CategoryController extends AbstractController
     #[Route('/categories/new', name: 'app_category_new')]
     public function new(Request $request, ManagerRegistry $doctrine): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         $category = new Category();
         $form = $this->createForm(CategoryType::class, $category);
@@ -48,7 +48,7 @@ final class CategoryController extends AbstractController
     #[Route('/categories/{id}/edit', name: 'app_category_edit')]
     public function edit(Request $request, ManagerRegistry $doctrine, Category $category): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         $form = $this->createForm(CategoryType::class, $category);
         $form->handleRequest($request);
@@ -68,7 +68,7 @@ final class CategoryController extends AbstractController
     #[Route('/categories/{id}/delete', name: 'app_category_delete', methods: ['POST'])]
     public function delete(Request $request, ManagerRegistry $doctrine, Category $category): Response
     {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         if (!$this->isCsrfTokenValid('delete' . $category->getId(), (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('Token CSRF invalide.');

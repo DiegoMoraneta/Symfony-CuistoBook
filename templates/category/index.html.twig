@@ -11,7 +11,7 @@
         <p role="alert">{{ message }}</p>
     {% endfor %}
 
-    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+    {% if is_granted('ROLE_ADMIN') %}
         <a href="{{ path('app_category_new') }}">Nouvelle catégorie</a>
     {% endif %}
 
@@ -19,7 +19,7 @@
         <section>
             <h2>{{ category.nom }} ({{ category.recipes|length }})</h2>
 
-            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+            {% if is_granted('ROLE_ADMIN') %}
                 <a href="{{ path('app_category_edit', {id: category.id}) }}">Modifier</a>
 
                 <form method="post" action="{{ path('app_category_delete', {id: category.id}) }}"
