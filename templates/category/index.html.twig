@@ -7,9 +7,27 @@
 
     <h1>Nos catégories</h1>
 
+    {% for message in app.flashes('error') %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+        <a href="{{ path('app_category_new') }}">Nouvelle catégorie</a>
+    {% endif %}
+
     {% for category in categories %}
         <section>
             <h2>{{ category.nom }} ({{ category.recipes|length }})</h2>
+
+            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                <a href="{{ path('app_category_edit', {id: category.id}) }}">Modifier</a>
+
+                <form method="post" action="{{ path('app_category_delete', {id: category.id}) }}"
+                      onsubmit="return confirm('Supprimer cette catégorie ?');" style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+            {% endif %}
 
             {% for recipe in category.recipes %}
                 {{ recipeMacros.card(recipe) }}
