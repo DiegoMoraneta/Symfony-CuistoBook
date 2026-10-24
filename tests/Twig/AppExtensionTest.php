@@ -18,7 +18,7 @@ class AppExtensionTest extends TestCase
     {
         $extension = new AppExtension();
 
-        $this->assertSame('1h31', $extension->formatDuree(90));
+        $this->assertSame('1h30', $extension->formatDuree(90));
     }
 
     public function testHeuresPleines(): void
