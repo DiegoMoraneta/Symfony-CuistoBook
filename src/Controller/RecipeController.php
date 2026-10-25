@@ -9,6 +9,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Comment;
+use App\Form\CommentType;
 
 final class RecipeController extends AbstractController
 {
@@ -76,5 +78,34 @@ final class RecipeController extends AbstractController
         $entityManager->flush();         // le DELETE part ici
 
         return $this->redirectToRoute('app_recipe_index');
+    }
+
+    #[Route('/recipes/{id}', name: 'app_recipe_show', requirements: ['id' => '\d+'])]
+    public function show(Request $request, ManagerRegistry $doctrine, Recipe $recipe): Response
+    {
+        $form = null;
+
+        if ($this->isGranted('IS_AUTHENTICATED_FULLY')) {
+            $comment = new Comment();
+            $form = $this->createForm(CommentType::class, $comment);
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                $comment->setAuthor($this->getUser());
+                $comment->setRecipe($recipe);
+                $comment->setCreatedAt(new \DateTimeImmutable());
+
+                $em = $doctrine->getManager();
+                $em->persist($comment);
+                $em->flush();
+
+                return $this->redirectToRoute('app_recipe_show', ['id' => $recipe->getId()]);
+            }
+        }
+
+        return $this->render('recipe/show.html.twig', [
+            'recipe' => $recipe,
+            'form' => $form,
+        ]);
     }
 }
