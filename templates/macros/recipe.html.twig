@@ -1,6 +1,12 @@
 {% macro card(recipe) %}
     <article class="recipe-card">
-        <h3>{{ recipe.nom|capitalize }}</h3>
+        {% if recipe.imageFilename %}
+            <img src="{{ '/uploads/recipes/' ~ recipe.imageFilename }}"
+                 alt="Photo de la recette {{ recipe.nom }}"
+                 style="max-width:300px">
+        {% endif %}
+
+        <h3><a href="{{ path('app_recipe_show', { id: recipe.id }) }}">{{ recipe.nom|capitalize }}</a></h3>
         <small>{{ recipe.category.nom }}</small>
 
         {% if recipe.populaire %}
@@ -12,15 +18,18 @@
         <small class="recipe-duration">{{ recipe.duree|duree }}</small>
         <small class="char-count">{{ recipe.description|length }} caractères</small>
 
-        <div>
-            <a href="{{ path('app_recipe_edit', { id: recipe.id }) }}">Modifier</a>
+        {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+            <div>
+                <a href="{{ path('app_recipe_edit', { id: recipe.id }) }}">Modifier</a>
 
-            <form method="post"
-                  action="{{ path('app_recipe_delete', { id: recipe.id }) }}"
-                  onsubmit="return confirm('Supprimer cette recette ?');"
-                  style="display:inline">
-                <button type="submit">Supprimer</button>
-            </form>
-        </div>
+                <form method="post"
+                      action="{{ path('app_recipe_delete', { id: recipe.id }) }}"
+                      onsubmit="return confirm('Supprimer cette recette ?');"
+                      style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_recipe' ~ recipe.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+            </div>
+        {% endif %}
     </article>
 {% endmacro %}

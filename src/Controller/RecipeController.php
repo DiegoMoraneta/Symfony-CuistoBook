@@ -2,15 +2,18 @@
 
 namespace App\Controller;
 
+use App\Entity\Comment;
 use App\Entity\Recipe;
+use App\Form\CommentType;
 use App\Form\RecipeType;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use App\Entity\Comment;
-use App\Form\CommentType;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 final class RecipeController extends AbstractController
 {
@@ -25,8 +28,12 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/recipes/new', name: 'app_recipe_new')]
-    public function new(Request $request, ManagerRegistry $doctrine): Response
-    {
+    public function new(
+        Request $request,
+        ManagerRegistry $doctrine,
+        SluggerInterface $slugger,
+        #[Autowire('%kernel.project_dir%/public/uploads/recipes')] string $uploadDir,
+    ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $recipe = new Recipe();
         $form = $this->createForm(RecipeType::class, $recipe);
@@ -34,14 +41,13 @@ final class RecipeController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $this->handleImageUpload($recipe, $form->get('image')->getData(), $slugger, $uploadDir);
+
             $entityManager = $doctrine->getManager();
             $entityManager->persist($recipe); // signale l'objet comme nouveau, rien n'est écrit
             $entityManager->flush();          // c'est ici que le INSERT part en base
 
-            return $this->render('recipe/new.html.twig', [
-                'form' => $form,
-                'success' => true,
-            ]);
+            return $this->redirectToRoute('app_recipe_show', ['id' => $recipe->getId()]);
         }
 
         return $this->render('recipe/new.html.twig', [
@@ -51,16 +57,23 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/recipes/{id}/edit', name: 'app_recipe_edit')]
-    public function edit(Request $request, ManagerRegistry $doctrine, Recipe $recipe): Response
-    {
+    public function edit(
+        Request $request,
+        ManagerRegistry $doctrine,
+        Recipe $recipe,
+        SluggerInterface $slugger,
+        #[Autowire('%kernel.project_dir%/public/uploads/recipes')] string $uploadDir,
+    ): Response {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
         $form = $this->createForm(RecipeType::class, $recipe);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $this->handleImageUpload($recipe, $form->get('image')->getData(), $slugger, $uploadDir);
+
             $doctrine->getManager()->flush(); // pas de persist() : l'objet est déjà suivi par Doctrine
 
-            return $this->redirectToRoute('app_recipe_index');
+            return $this->redirectToRoute('app_recipe_show', ['id' => $recipe->getId()]);
         }
 
         return $this->render('recipe/new.html.twig', [
@@ -70,9 +83,14 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/recipes/{id}/delete', name: 'app_recipe_delete', methods: ['POST'])]
-    public function delete(ManagerRegistry $doctrine, Recipe $recipe): Response
+    public function delete(Request $request, ManagerRegistry $doctrine, Recipe $recipe): Response
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
+
+        if (!$this->isCsrfTokenValid('delete_recipe' . $recipe->getId(), (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Token CSRF invalide.');
+        }
+
         $entityManager = $doctrine->getManager();
         $entityManager->remove($recipe); // signale l'objet comme à supprimer
         $entityManager->flush();         // le DELETE part ici
@@ -107,5 +125,19 @@ final class RecipeController extends AbstractController
             'recipe' => $recipe,
             'form' => $form,
         ]);
+    }
+
+    private function handleImageUpload(Recipe $recipe, ?UploadedFile $file, SluggerInterface $slugger, string $uploadDir): void
+    {
+        if ($file === null) {
+            return;
+        }
+
+        $safeName = $slugger->slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+        $newName = $safeName . '-' . uniqid() . '.' . $file->guessExtension();
+
+        $file->move($uploadDir, $newName);
+
+        $recipe->setImageFilename($newName);
     }
 }

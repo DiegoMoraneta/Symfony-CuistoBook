@@ -38,6 +38,9 @@ class Recipe
     #[Assert\NotBlank]
     private ?string $difficulte = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $imageFilename = null;
+
     #[ORM\ManyToOne(inversedBy: 'recipes')]
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull(message: 'La catégorie est obligatoire.')]
@@ -111,6 +114,17 @@ class Recipe
     public function setDifficulte(string $difficulte): static
     {
         $this->difficulte = $difficulte;
+        return $this;
+    }
+
+    public function getImageFilename(): ?string
+    {
+        return $this->imageFilename;
+    }
+
+    public function setImageFilename(?string $imageFilename): static
+    {
+        $this->imageFilename = $imageFilename;
         return $this;
     }
 

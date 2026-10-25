@@ -13,6 +13,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Validator\Constraints\File;
 
 class RecipeType extends AbstractType
 {
@@ -57,6 +59,20 @@ class RecipeType extends AbstractType
                 'label' => 'Recette populaire',
                 'required' => false,
                 'label_attr' => ['class' => 'ml-2 font-medium'],
+            ])
+            ->add('image', FileType::class, [
+                'label' => 'Image (jpg, png ou webp, 2 Mo max)',
+                'mapped' => false,
+                'required' => false,
+                'attr' => ['class' => $inputClass],
+                'label_attr' => ['class' => 'block font-medium mb-1'],
+                'constraints' => [
+                    new File(
+                        maxSize: '2M',
+                        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+                        mimeTypesMessage: 'Merci d\'envoyer une image jpg, png ou webp.',
+                    ),
+                ],
             ])
         ;
     }
