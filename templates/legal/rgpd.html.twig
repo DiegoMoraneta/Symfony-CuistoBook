@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales et RGPD{% endblock %}
+
+{% block main %}
+    <h1>Mentions légales et protection des données</h1>
+
+    <section>
+        <h2>Éditeur du site</h2>
+        <p>CuistoBook est un projet pédagogique réalisé dans le cadre du module Symfony de l'ESGI.</p>
+    </section>
+
+    <section>
+        <h2>Données collectées</h2>
+        <p>Nous collectons uniquement :</p>
+        <ul>
+            <li>votre adresse email, pour vous identifier et vous permettre de vous connecter ;</li>
+            <li>votre mot de passe, enregistré sous forme hachée (il n'est jamais stocké en clair) ;</li>
+            <li>les commentaires que vous publiez, associés à votre adresse email.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Finalité et durée de conservation</h2>
+        <p>Ces données servent uniquement au fonctionnement du site (connexion, affichage des commentaires). Elles sont conservées tant que votre compte existe. Elles ne sont ni vendues, ni transmises à des tiers.</p>
+    </section>
+
+    <section>
+        <h2>Cookies</h2>
+        <p>Le site utilise uniquement un cookie de session, strictement nécessaire à la connexion. Aucun cookie de suivi ou publicitaire n'est utilisé.</p>
+    </section>
+
+    <section>
+        <h2>Vos droits</h2>
+        <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, écrivez à : <a href="mailto:contact@cuistobook.fr">contact@cuistobook.fr</a>.</p>
+    </section>
+{% endblock %}
