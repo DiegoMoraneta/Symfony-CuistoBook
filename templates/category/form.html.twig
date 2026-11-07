@@ -3,12 +3,21 @@
 {% block title %}{{ titre }}{% endblock %}
 
 {% block main %}
-    <h1>{{ titre }}</h1>
+    <div class="mx-auto max-w-md px-4 py-10">
+        <h1 class="font-serif text-3xl font-bold">{{ titre }}</h1>
 
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button type="submit">Enregistrer</button>
-    {{ form_end(form) }}
+        <div class="mt-6 rounded-xl border border-stone-200 bg-white p-6">
+            {{ form_start(form) }}
+                {{ form_widget(form) }}
+                <button type="submit"
+                        class="mt-4 rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                    Enregistrer
+                </button>
+            {{ form_end(form) }}
+        </div>
 
-    <a href="{{ path('app_category_index') }}">Retour</a>
+        <p class="mt-4">
+            <a href="{{ path('app_category_index') }}" class="text-sm text-stone-600 underline hover:text-red-600">← Retour aux catégories</a>
+        </p>
+    </div>
 {% endblock %}

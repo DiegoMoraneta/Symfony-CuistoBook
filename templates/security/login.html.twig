@@ -3,29 +3,37 @@
 {% block title %}Connexion{% endblock %}
 
 {% block main %}
-    <div class="max-w-md mx-auto mt-10 bg-white p-8 rounded-lg shadow">
-        <h1 class="text-2xl font-bold mb-6">Connexion</h1>
+    <div class="mx-auto max-w-md px-4 py-12">
+        <h1 class="font-serif text-3xl font-bold">Connexion</h1>
 
-        {% if error %}
-            <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
-                {{ error.messageKey|trans(error.messageData, 'security') }}
-            </div>
-        {% endif %}
+        <div class="mt-6 rounded-xl border border-stone-200 bg-white p-6">
+            {% if error %}
+                <p class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </p>
+            {% endif %}
 
-        <form method="post">
-            <label for="email" class="block mb-1 font-medium">Email</label>
-            <input type="email" id="email" name="_username" value="{{ last_username }}"
-                   class="w-full mb-4 p-2 border rounded" required autofocus>
+                 <form method="post" class="space-y-4">
+                <div>
+                      <label for="username" class="mb-1 block font-medium">Email</label>
+                    <input type="email" id="username" name="_username" value="{{ last_username }}"
+                          autocomplete="email" required autofocus
+                          class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+                <div>
+                      <label for="password" class="mb-1 block font-medium">Mot de passe</label>
+                    <input type="password" id="password" name="_password"
+                          autocomplete="current-password" required
+                          class="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
 
-            <label for="password" class="block mb-1 font-medium">Mot de passe</label>
-            <input type="password" id="password" name="_password"
-                   class="w-full mb-4 p-2 border rounded" required>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
 
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-
-            <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
-                Se connecter
-            </button>
-        </form>
+                <button type="submit"
+                        class="w-full rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                    Se connecter
+                </button>
+            </form>
+        </div>
     </div>
 {% endblock %}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Accueil{% endblock %} – CuistoBook</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style type="text/tailwindcss">
+            @layer base {
+                form > div { @apply mb-4; }
+                form div > label:first-child { @apply mb-1 block font-medium; }
+                input:not([type=checkbox]):not([type=hidden]):not([type=submit]),
+                textarea,
+                select { @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600; }
+                form ul { @apply mt-1 text-sm text-red-700; }
+            }
+        </style>
+        {% block stylesheets %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+    </head>
+    <body class="flex min-h-screen flex-col bg-stone-50 text-stone-800 antialiased">
+        <a href="#contenu"
+           class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-red-600 focus:px-4 focus:py-2 focus:text-white">
+            Aller au contenu
+        </a>
+
+        {% block menu %}
+            {% include 'partials/menu.html.twig' %}
+        {% endblock %}
+
+        <main id="contenu" class="flex-1">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="mx-auto mt-4 max-w-6xl px-4" role="{{ type == 'error' ? 'alert' : 'status' }}">
+                        <p class="rounded-lg border px-4 py-3 {{ type == 'error' ? 'border-red-200 bg-red-50 text-red-800' : 'border-green-200 bg-green-50 text-green-800' }}">
+                            {{ message }}
+                        </p>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {% block main %}{% endblock %}
+        </main>
+
+        {% block footer %}
+            <footer class="mt-16 border-t border-stone-200 bg-white">
+                <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+                    <div>
+                        <p class="font-serif text-xl font-bold text-red-600">CuistoBook</p>
+                        <p class="mt-2 text-sm text-stone-600">Des recettes simples, partagées par la communauté.</p>
+                    </div>
+                    <nav aria-label="Navigation du pied de page">
+                        <p class="font-semibold">Explorer</p>
+                        <ul class="mt-2 space-y-1 text-sm text-stone-600">
+                            <li><a class="hover:text-red-600 hover:underline" href="{{ path('app_recipe_index') }}">Recettes</a></li>
+                            <li><a class="hover:text-red-600 hover:underline" href="{{ path('app_category_index') }}">Catégories</a></li>
+                            <li><a class="hover:text-red-600 hover:underline" href="{{ path('app_about') }}">À propos</a></li>
+                            <li><a class="hover:text-red-600 hover:underline" href="{{ path('app_random') }}">Citation aléatoire</a></li>
+                        </ul>
+                    </nav>
+                    <div>
+                        <p class="font-semibold">Informations</p>
+                        <ul class="mt-2 space-y-1 text-sm text-stone-600">
+                            <li><a class="hover:text-red-600 hover:underline" href="{{ path('app_rgpd') }}">Mentions légales / RGPD</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="border-t border-stone-100 py-4 text-center text-xs text-stone-500">
+                    © {{ 'now'|date('Y') }} CuistoBook – Projet ESGI
+                </p>
+            </footer>
+        {% endblock %}
+    </body>
+</html>

@@ -14,6 +14,11 @@ class CommentType extends AbstractType
     {
         $builder->add('contenu', TextareaType::class, [
             'label' => 'Votre commentaire',
+            'attr' => [
+                'rows' => 4,
+                'class' => 'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-600',
+            ],
+            'label_attr' => ['class' => 'mb-1 block font-medium'],
         ]);
     }
 

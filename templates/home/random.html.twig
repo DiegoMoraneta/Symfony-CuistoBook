@@ -3,6 +3,16 @@
 {% block title %}Citation aléatoire{% endblock %}
 
 {% block main %}
-    <h1>Citation du jour</h1>
-    <p>{{ quote }}</p>
+    <div class="mx-auto max-w-2xl px-4 py-16 text-center">
+        <h1 class="font-serif text-3xl font-bold">Citation du jour</h1>
+
+        <blockquote class="mt-8 rounded-xl border border-stone-200 bg-white p-8 font-serif text-xl italic leading-relaxed">
+            {{ quote }}
+        </blockquote>
+
+        <a href="{{ path('app_random') }}"
+           class="mt-8 inline-block rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+            Une autre citation
+        </a>
+    </div>
 {% endblock %}

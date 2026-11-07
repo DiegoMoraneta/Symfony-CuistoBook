@@ -3,19 +3,35 @@
 {% block title %}Recettes{% endblock %}
 
 {% block main %}
-        {% import 'macros/recipe.html.twig' as nomAlias %}
+    {% import 'macros/recipe.html.twig' as nomAlias %}
 
-    <h1>Nos recettes</h1>
-    <p>{{ recipes|length }} recette(s) au total.</p>
+    <div class="mx-auto max-w-6xl px-4 py-10">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <h1 class="font-serif text-3xl font-bold">Nos recettes</h1>
+                <p class="mt-1 text-stone-600">
+                    {{ recipes|length }} recette(s) au total.
+                    {% set premiereRecipe = recipes|first %}
+                    {% if premiereRecipe %}
+                        À découvrir en premier : {{ premiereRecipe.nom|capitalize }}.
+                    {% endif %}
+                </p>
+            </div>
 
-    {% set premiereRecipe = recipes|first %}
-    {% if premiereRecipe %}
-        <p>À découvrir en premier : {{ premiereRecipe.nom|capitalize }}</p>
-    {% endif %}
+            {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+                <a href="{{ path('app_recipe_new') }}"
+                   class="rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
+                    Ajouter une recette
+                </a>
+            {% endif %}
+        </div>
 
-    {% for recipe in recipes %}
-        {{ nomAlias.card(recipe) }}
-    {% endfor %}
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {% for recipe in recipes %}
+                {{ nomAlias.card(recipe) }}
+            {% else %}
+                <p class="text-stone-600">Aucune recette pour le moment.</p>
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}
-
-
