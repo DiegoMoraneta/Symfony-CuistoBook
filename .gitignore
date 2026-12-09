@@ -10,6 +10,7 @@
 ###< symfony/framework-bundle ###
 
 ###> phpunit/phpunit ###
+/public/uploads/
 /phpunit.xml
 /.phpunit.cache/
 ###< phpunit/phpunit ###
