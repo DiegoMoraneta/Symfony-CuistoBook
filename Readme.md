@@ -27,7 +27,7 @@ Les visiteurs peuvent consulter les recettes et leurs commentaires. Les utilisat
 1. Cloner le dépôt puis installer les dépendances :
 
 ```bash
-git clone <url-du-depot>
+git clone git clone https://github.com/DiegoMoraneta/Symfony-CuistoBook
 cd CuistoBook
 composer install
 ```
