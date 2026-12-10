@@ -28,7 +28,7 @@ Les visiteurs peuvent consulter les recettes et leurs commentaires. Les utilisat
 
 ```bash
 git clone https://github.com/DiegoMoraneta/Symfony-CuistoBook
-cd CuistoBook
+cd Symfony-CuistoBook
 composer install
 ```
 
